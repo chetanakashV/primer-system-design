@@ -1920,7 +1920,11 @@ const headingObserver = new IntersectionObserver(
 
     const currentId = visibleEntries[0].target.id;
     navLinks.forEach((link) => link.classList.remove("is-active"));
-    activeLinkById.get(currentId)?.classList.add("is-active");
+    const activeLink = activeLinkById.get(currentId);
+    if (activeLink) {
+      activeLink.classList.add("is-active");
+      activeLink.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
   },
   {
     rootMargin: "-20% 0px -65% 0px",
@@ -1937,7 +1941,10 @@ window.addEventListener("scroll", () => {
 
 if (location.hash) {
   const initialLink = activeLinkById.get(location.hash.slice(1));
-  initialLink?.classList.add("is-active");
+  if (initialLink) {
+    initialLink.classList.add("is-active");
+    initialLink.scrollIntoView({ block: "nearest" });
+  }
 }
 
 function scrollToTop() {
